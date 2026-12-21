@@ -13,6 +13,9 @@ repos:
     rev: 4142a21e995c290ebc506d2009f7d12be660f01d # frozen: v2.16.0
     hooks:
       - id: golangci-lint-full
+      - id: golangci-lint-full
+        name: golangci-lint (spec module)
+        entry: bash -c 'cd spec && golangci-lint run'
   - repo: https://github.com/compilerla/conventional-pre-commit
     rev: 33b50eb042bee26eac0ee96ad84aa9c1b4dccdd8 # frozen: v4.5.0
     hooks:

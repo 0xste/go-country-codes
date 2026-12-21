@@ -9,8 +9,13 @@ These defaults apply unless the owner says otherwise.
 - Never discard an error silently. Standard `testing`, table-driven tests.
 - Don't hand-edit generated code.
 
+## Testing
+- Lookup behaviour is a Gherkin scenario in `spec/features/`, run by godog. `spec/` is its own module.
+- Keep test tools out of the library's `go.mod`.
+- A bug fix starts with a test that fails.
+
 ## Checking
-- `pre-commit install` once. CI runs `pre-commit run --all-files` and `go test -race ./...`.
+- `pre-commit install` once. CI runs `pre-commit run --all-files` and `go test -race ./...` and `go -C spec test -race ./...`.
 - Add a new check to `.pre-commit-config.yaml`, not to the workflow.
 - Update the README in the same change as the behaviour.
 
