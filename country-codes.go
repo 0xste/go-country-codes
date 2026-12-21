@@ -2,9 +2,10 @@ package countrycodes
 
 import (
 	"bytes"
+	_ "embed"
 	"encoding/csv"
+	"errors"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -28,17 +29,13 @@ type Client struct {
 	nameTrie  *patricia.Trie
 }
 
-const (
-	codesFile = "./codes.csv"
-)
+// codesCSV is built into the binary, so callers need no file alongside it.
+//
+//go:embed codes.csv
+var codesCSV []byte
 
 func NewClient() (*Client, error) {
-	codesFileBytes, err := os.ReadFile(codesFile)
-	if err != nil {
-		return nil, fmt.Errorf("failed to read csv error: %s", err.Error())
-	}
-
-	reader := csv.NewReader(bytes.NewReader(codesFileBytes))
+	reader := csv.NewReader(bytes.NewReader(codesCSV))
 	rows, err := reader.ReadAll()
 	if err != nil {
 		return nil, fmt.Errorf("failed to read csv error: %s", err.Error())
@@ -47,11 +44,11 @@ func NewClient() (*Client, error) {
 	//full_name,short_name_lower_case,remarks,independent_bool,territory_name,alpha2_code,alpha3_code,numeric_code,assignment_status
 	var alpha2 = make(map[string]CountryCode)
 	if len(rows) <= 1 {
-		return nil, fmt.Errorf("no csv rows found: %s", err.Error())
+		return nil, errors.New("no csv rows found")
 	}
 	for i, row := range rows[1:] {
 		if len(row) != 9 {
-			return nil, fmt.Errorf("csv formatting error at line %d error: %s", i, err.Error())
+			return nil, fmt.Errorf("csv line %d: got %d fields, want 9", i+2, len(row))
 		}
 		assignment, err := NewAssignment(row[8])
 		if err != nil {

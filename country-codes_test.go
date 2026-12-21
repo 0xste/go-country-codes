@@ -1,6 +1,7 @@
 package countrycodes
 
 import (
+	"os"
 	"reflect"
 	"testing"
 )
@@ -176,5 +177,20 @@ func TestClient_GetByAlpha2(t *testing.T) {
 				t.Errorf("GetByAlpha2() got1 = %v, want %v", got1, tt.want1)
 			}
 		})
+	}
+}
+
+func TestNewClientFromAnotherDirectory(t *testing.T) {
+	original, err := os.Getwd()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Chdir(t.TempDir()); err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = os.Chdir(original) }()
+
+	if _, err := NewClient(); err != nil {
+		t.Fatalf("NewClient() outside the repo: %v", err)
 	}
 }
