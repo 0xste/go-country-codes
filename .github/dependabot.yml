@@ -12,7 +12,7 @@ updates:
       all:
         patterns: ["*"]
   - package-ecosystem: gomod
-    directory: /
+    directories: [/, /spec]
     commit-message:
       prefix: chore # passes the title check
     schedule:

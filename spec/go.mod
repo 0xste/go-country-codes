@@ -1,0 +1,23 @@
+module github.com/0xste/go-country-codes/spec
+
+go 1.27.0
+
+toolchain go1.27.5
+
+require (
+	github.com/0xste/go-country-codes v0.0.0
+	github.com/cucumber/godog v0.16.0
+)
+
+require (
+	github.com/cucumber/gherkin/go/v42 v42.0.0 // indirect
+	github.com/cucumber/messages/go/v34 v34.2.0 // indirect
+	github.com/google/uuid v1.6.0 // indirect
+	github.com/hashicorp/go-immutable-radix v1.3.1 // indirect
+	github.com/hashicorp/go-memdb v1.3.5 // indirect
+	github.com/hashicorp/golang-lru v0.5.4 // indirect
+	github.com/spf13/pflag v1.0.10 // indirect
+	github.com/tchap/go-patricia/v2 v2.3.3 // indirect
+)
+
+replace github.com/0xste/go-country-codes => ../
