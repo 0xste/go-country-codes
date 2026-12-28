@@ -1,4 +1,4 @@
-module github.com/stefanomantini/go-country-codes
+module github.com/0xste/go-country-codes
 
 go 1.27.0
 
